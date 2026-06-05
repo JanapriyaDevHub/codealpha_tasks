@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>URL Shortener</title>
+    <style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #f2f2f2;
+}
+
+.container {
+    margin-top: 100px;
+    background: white;
+    padding: 20px;
+    width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px gray;
+}
+
+input {
+    width: 80%;
+    padding: 10px;
+    margin: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    background: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+    <div class="container">
+    <h2>Smart URL Manager 🚀</h2>
+
+    <input type="text" id="url" placeholder="Enter URL">
+    <input type="text" id="custom" placeholder="Custom name (optional)">
+
+    <button onclick="shorten()">Shorten</button>
+
+    <p id="result"></p>
+    </div>
+
+    <script>
+        async function shorten() {
+    const url = document.getElementById("url").value;
+    const custom = document.getElementById("custom").value;
+
+    const response = await fetch("http://localhost:3000/shorten", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ url, custom })
+    });
+
+    const data = await response.json();
+
+    if (data.error) {
+        document.getElementById("result").innerText = data.error;
+        return;
+    }
+
+    document.getElementById("result").innerHTML =
+        `<a href="${data.shortUrl}" target="_blank">${data.shortUrl}</a>`;
+    }
+    </script>
+</body>
+</html>
